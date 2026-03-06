@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Achek X — WhatsApp Automation Hub by Achek Digital Solutions</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Achek X is the WhatsApp automation hub by Achek Digital Solutions: session generation, one-click deployment, and plugin marketplace." />
+  <meta name="keywords" content="Achek X, Achek Digital Solutions, WhatsApp automation, WhatsApp bot, session generator, deploy bot, plugins, Nigeria" />
+  <meta name="author" content="Achek Digital Solutions" />
+  <link rel="canonical" href="https://achek.com.ng/x" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Achek X — WhatsApp Automation Hub" />
+  <meta property="og:description" content="Session generator, one-click deployment, and plugin marketplace — powered by Achek Digital Solutions." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://achek.com.ng/x" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"SoftwareApplication",
+    "name":"Achek X",
+    "applicationCategory":"BusinessApplication",
+    "operatingSystem":"Web",
+    "description":"WhatsApp automation hub by Achek Digital Solutions: session generation, one-click deployment, and plugin marketplace.",
+    "publisher":{"@type":"Organization","name":"Achek Digital Solutions","url":"https://achek.com.ng"},
+    "url":"https://x.achek.com.ng"
+  }
+  </script>
+
+  <style>
+    :root{
+      --bg:#050505;
+      --blue:#3b82f6;
+      --purple:#9333ea;
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.66);
+      --line:rgba(255,255,255,.12);
+      --glass:rgba(255,255,255,.06);
+      --glass2:rgba(255,255,255,.04);
+      --shadow: 0 24px 90px rgba(0,0,0,.55);
+      --r16:16px;
+      --r20:20px;
+      --r24:24px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family:"Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    a{ color:inherit; }
+
+    /* Background */
+    .bg-grid{
+      position:fixed; inset:0; z-index:0; pointer-events:none;
+      opacity:.12;
+      background-image: radial-gradient(rgba(255,255,255,.10) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .bg-glow{
+      position:fixed; inset:-40%; z-index:0; pointer-events:none;
+      background:
+        radial-gradient(circle at 28% 22%, rgba(59,130,246,.26), transparent 55%),
+        radial-gradient(circle at 72% 55%, rgba(147,51,234,.24), transparent 55%),
+        radial-gradient(circle at 50% 90%, rgba(255,255,255,.05), transparent 45%);
+      filter: blur(16px);
+    }
+
+    .container{
+      width:min(1120px, 100%);
+      margin:0 auto;
+      padding:0 16px;
+      position:relative;
+      z-index:2;
+    }
+
+    /* Header */
+    header{
+      padding:18px 0 6px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+    }
+    .mark{
+      width:42px;height:42px;border-radius:14px;
+      background: linear-gradient(135deg, rgba(59,130,246,.95), rgba(147,51,234,.95));
+      box-shadow: 0 10px 30px rgba(59,130,246,.18), 0 10px 30px rgba(147,51,234,.12);
+      position:relative;
+      overflow:hidden;
+    }
+    .mark::after{
+      content:"";
+      position:absolute; inset:-30%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 45%);
+      transform: rotate(20deg);
+      opacity:.45;
+    }
+    .brand-title{ font-weight:800; line-height:1.05; }
+    .brand-sub{ font-size:12px; color:var(--muted); margin-top:2px; }
+
+    nav{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .nav-link{
+      text-decoration:none;
+      color:var(--muted);
+      font-weight:700;
+      font-size:14px;
+    }
+    .nav-link:hover{ color:var(--text); }
+
+    /* Buttons */
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.6rem;
+      padding:.9rem 1rem;
+      border-radius:14px;
+      border:1px solid var(--line);
+      text-decoration:none;
+      font-weight:800;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,.20);
+    }
+    .btn-primary{
+      background: linear-gradient(90deg, rgba(59,130,246,.98), rgba(147,51,234,.98));
+      box-shadow: 0 16px 60px rgba(59,130,246,.14), 0 16px 60px rgba(147,51,234,.10);
+    }
+    .btn-secondary{
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+    }
+    .btn-ghost{ background: transparent; }
+    .btn-full{ width:100%; }
+
+    /* Hero */
+    .hero{
+      padding: 52px 0 22px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 26px;
+      align-items:center;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 8px 12px;
+      border-radius:999px;
+      border: 1px solid var(--line);
+      background: var(--glass2);
+      color: var(--muted);
+      font-weight:700;
+      font-size:14px;
+    }
+    .dot{
+      width:9px;height:9px;border-radius:999px;
+      background: var(--blue);
+      box-shadow: 0 0 18px rgba(59,130,246,.85);
+    }
+    .h1{
+      margin:14px 0 10px;
+      font-size: clamp(44px, 6vw, 66px);
+      line-height:1.02;
+      letter-spacing:-.02em;
+    }
+    .grad{
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      background-clip:text;
+      color: transparent;
+    }
+    .lead{
+      margin:0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height:1.65;
+      max-width: 58ch;
+    }
+    .cta{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 560px;
+    }
+
+    /* Mini stats */
+    .mini-stats{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap:10px;
+      max-width: 560px;
+    }
+    .mini{
+      padding:12px;
+      border-radius:16px;
+      background: var(--glass2);
+      border: 1px solid var(--line);
+    }
+    .mini-num{ font-weight:900; font-size:16px; }
+    .mini-label{ color:var(--muted); font-size:12px; margin-top:2px; }
+
+    /* Visual card */
+    .visual{
+      height: clamp(280px, 40vw, 360px);
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: var(--glass2);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .visual::before{
+      content:"";
+      position:absolute; inset:-30%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(59,130,246,.55), transparent 52%),
+        radial-gradient(circle at 70% 60%, rgba(147,51,234,.55), transparent 52%);
+      filter: blur(22px);
+      animation: drift 9s ease-in-out infinite;
+    }
+    @keyframes drift{
+      0%{ transform: translateY(0); }
+      50%{ transform: translateY(-10px); }
+      100%{ transform: translateY(0); }
+    }
+    .visual-inner{
+      position:absolute; inset:0;
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .visual-top{
+      display:flex; gap:10px; align-items:center; justify-content:space-between;
+    }
+    .glass-badge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 10px;
+      border-radius:999px;
+      background: rgba(0,0,0,.30);
+      border:1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.74);
+      font-weight:700;
+      font-size:12px;
+    }
+    .badge-dot{
+      width:8px;height:8px;border-radius:999px;
+      background: var(--purple);
+      box-shadow: 0 0 16px rgba(147,51,234,.9);
+    }
+
+    .vicons{ position:relative; height: 160px; }
+    .vicon{
+      position:absolute;
+      width:46px;height:46px;border-radius:14px;
+      display:grid;place-items:center;
+      background: rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(10px);
+      color: rgba(255,255,255,.92);
+      box-shadow: 0 14px 44px rgba(0,0,0,.35);
+      animation: floaty 8s ease-in-out infinite;
+      will-change: transform;
+    }
+    .v1{ top:8px; left:0; }
+    .v2{ top:18px; right:0; animation-duration: 9s; }
+    .v3{ bottom:0; left:18px; animation-duration: 8.5s; }
+    @keyframes floaty{
+      0%{ transform: translateY(0); }
+      50%{ transform: translateY(-8px); }
+      100%{ transform: translateY(0); }
+    }
+
+    .visual-footer{
+      padding:10px 12px;
+      border-radius: 14px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.74);
+      font-size: 12.5px;
+      display:flex; align-items:center; gap:10px;
+    }
+
+    /* Section */
+    .section{ padding: 30px 0 56px; }
+    .h2{ margin:0; font-size: clamp(22px, 3vw, 32px); letter-spacing:-.01em; }
+    .sub{ margin:8px 0 0; color: var(--muted); line-height:1.6; max-width: 72ch; }
+
+    .grid3{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card{
+      border-radius: 20px;
+      background: var(--glass2);
+      border: 1px solid var(--line);
+      padding: 18px;
+      text-decoration:none;
+      box-shadow: 0 12px 45px rgba(0,0,0,.35);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(59,130,246,.22), transparent 52%),
+        radial-gradient(circle at 80% 30%, rgba(147,51,234,.22), transparent 52%);
+      opacity:.45;
+      filter: blur(18px);
+      pointer-events:none;
+    }
+    .card:hover{
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,.20);
+      box-shadow: 0 18px 70px rgba(0,0,0,.50);
+    }
+    .card h3{ margin:10px 0 6px; font-size: 18px; }
+    .card p{ margin:0; color: var(--muted); line-height:1.6; font-size: 14.5px; }
+    .card-cta{
+      display:inline-flex; align-items:center; gap:8px;
+      margin-top:12px;
+      font-weight:900;
+      color: rgba(255,255,255,.86);
+    }
+    .icon{
+      width:50px;height:50px;border-radius:16px;
+      display:grid;place-items:center;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.07);
+    }
+    .blue{ box-shadow: 0 0 0 1px rgba(59,130,246,.22), 0 0 32px rgba(59,130,246,.18); }
+    .purple{ box-shadow: 0 0 0 1px rgba(147,51,234,.22), 0 0 32px rgba(147,51,234,.18); }
+    .mix{ box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 0 32px rgba(147,51,234,.14); }
+
+    /* Agency band */
+    .agency{
+      padding: 54px 0;
+      background: linear-gradient(90deg, rgba(59,130,246,.16), rgba(147,51,234,.16));
+      border-top: 1px solid rgba(255,255,255,.10);
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+    .agency-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+      align-items:start;
+    }
+    .kicker{
+      margin:0 0 10px;
+      color: rgba(59,130,246,.95);
+      font-weight:900;
+      letter-spacing:.08em;
+      font-size: 13px;
+    }
+    .chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .chip{
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.28);
+      border: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.82);
+      display:inline-flex; align-items:center; gap:8px;
+      font-weight:900;
+      font-size: 13px;
+    }
+    .panel{
+      border-radius: 22px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 18px;
+      box-shadow: 0 16px 70px rgba(0,0,0,.42);
+    }
+    .panel h3{ margin:0; font-size: 18px; }
+    .panel p{ margin:8px 0 0; color: var(--muted); line-height:1.6; font-size: 14.5px; }
+    .actions{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top: 14px;
+    }
+
+    /* Footer */
+    footer{ padding: 24px 0 36px; }
+    .footer-row{
+      display:flex;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+      border-top: 1px solid rgba(255,255,255,.10);
+      padding-top: 14px;
+      color: var(--muted);
+      font-weight:700;
+      font-size:14px;
+    }
+    .footer-links{ display:flex; gap:12px; }
+    .footer-links a{
+      color: var(--muted);
+      text-decoration:none;
+      font-weight:900;
+    }
+    .footer-links a:hover{ color: var(--text); }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .cta{ grid-template-columns: 1fr; }
+      .grid3{ grid-template-columns: 1fr; }
+      .agency-grid{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px){
+      .nav-link{ display:none; }
+      .btn{ padding:.85rem .95rem; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .visual::before, .vicon{ animation:none; }
+      .btn, .card{ transition:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div class="container">
+    <header>
+      <a class="brand" href="https://achek.com.ng" rel="noopener">
+        <span class="mark" aria-hidden="true"></span>
+        <span>
+          <div class="brand-title">Achek X</div>
+          <div class="brand-sub">Powered by Achek Digital Solutions</div>
+        </span>
+      </a>
+
+      <nav>
+        <a class="nav-link" href="https://session.achek.com.ng" rel="noopener">Session</a>
+        <a class="nav-link" href="https://deploy.achek.com.ng" rel="noopener">Deploy</a>
+        <a class="nav-link" href="https://plugin.achek.com.ng" rel="noopener">Plugins</a>
+        <a class="btn btn-ghost" href="https://achek.com.ng" rel="noopener">Visit Achek</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <div class="pill"><span class="dot"></span> WhatsApp Automation Hub</div>
+            <h1 class="h1">ACHEK <span class="grad">X</span></h1>
+            <p class="lead">
+              A clean, reliable hub for WhatsApp bot workflows — generate sessions, deploy in one click, and extend features with plugins.
+            </p>
+
+            <div class="cta">
+              <a class="btn btn-primary" href="https://session.achek.com.ng" rel="noopener">
+                <i class="fa-solid fa-link"></i> Generate Session
+              </a>
+              <a class="btn btn-secondary" href="https://deploy.achek.com.ng" rel="noopener">
+                <i class="fa-solid fa-rocket"></i> One-Click Deploy
+              </a>
+              <a class="btn btn-ghost btn-full" href="https://plugin.achek.com.ng" rel="noopener">
+                <i class="fa-solid fa-puzzle-piece"></i> Plugin Marketplace
+              </a>
+            </div>
+
+            <div class="mini-stats" aria-label="Achek X stats">
+              <div class="mini"><div class="mini-num">190+</div><div class="mini-label">Bots Live</div></div>
+              <div class="mini"><div class="mini-num">160+</div><div class="mini-label">Plugins</div></div>
+              <div class="mini"><div class="mini-num">99.9%</div><div class="mini-label">Uptime</div></div>
+            </div>
+          </div>
+
+          <div class="visual" aria-hidden="true">
+            <div class="visual-inner">
+              <div class="visual-top">
+                <div class="glass-badge"><span class="badge-dot"></span> Secure • Fast • Extendable</div>
+                <div class="glass-badge"><i class="fa-solid fa-shield-halved"></i> Premium UI</div>
+              </div>
+
+              <div class="vicons">
+                <div class="vicon v1"><i class="fa-solid fa-microchip"></i></div>
+                <div class="vicon v2"><i class="fa-solid fa-network-wired"></i></div>
+                <div class="vicon v3"><i class="fa-solid fa-cloud"></i></div>
+              </div>
+
+              <div class="visual-footer">
+                <span class="badge-dot"></span> Session generator • Auto deploy • Plugin marketplace
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="h2">Everything you need for bot operations</h2>
+        <p class="sub">Simple tools, premium UI, and a workflow that scales.</p>
+
+        <div class="grid3">
+          <a class="card" href="https://session.achek.com.ng" rel="noopener">
+            <div class="icon blue"><i class="fa-solid fa-qrcode"></i></div>
+            <h3>Session Generator</h3>
+            <p>Link your WhatsApp account and generate stable sessions for your bot stack.</p>
+            <span class="card-cta">Open Session <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a class="card" href="https://deploy.achek.com.ng" rel="noopener">
+            <div class="icon purple"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+            <h3>Auto Deploy</h3>
+            <p>Deploy on Render or VPS quickly with a clean, repeatable one-click flow.</p>
+            <span class="card-cta">Deploy Now <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <a class="card" href="https://plugin.achek.com.ng" rel="noopener">
+            <div class="icon mix"><i class="fa-solid fa-cubes"></i></div>
+            <h3>Plugin Marketplace</h3>
+            <p>Install plugins to add features instantly — automation, utilities, tools, and more.</p>
+            <span class="card-cta">Browse Plugins <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="agency">
+        <div class="agency-grid">
+          <div>
+            <p class="kicker">ACHEK DIGITAL SOLUTIONS</p>
+            <h2 class="h2">Beautiful builds. Strong engineering.</h2>
+            <p class="sub">
+              We create premium websites, mobile apps, cloud solutions, cybersecurity systems, and UI/UX that feels modern and trustworthy.
+            </p>
+
+            <div class="chips">
+              <span class="chip"><i class="fa-solid fa-code"></i> Web/App Development</span>
+              <span class="chip"><i class="fa-solid fa-cloud"></i> Cloud Solutions</span>
+              <span class="chip"><i class="fa-solid fa-shield-halved"></i> Cybersecurity</span>
+              <span class="chip"><i class="fa-solid fa-pen-nib"></i> UI/UX Design</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Start a Project</h3>
+            <p>Tell us what you’re building — we’ll help you plan, design, and ship it properly.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://achek.com.ng/contact" rel="noopener">
+                <i class="fa-solid fa-bolt"></i> Start a Project
+              </a>
+              <a class="btn btn-ghost" href="https://achek.com.ng/services" rel="noopener">
+                View Services <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footer-row">
+          <div>© <span id="year"></span> Achek X · Powered by Achek Digital Solutions</div>
+          <div class="footer-links">
+            <a href="https://session.achek.com.ng" rel="noopener">Session</a>
+            <a href="https://deploy.achek.com.ng" rel="noopener">Deploy</a>
+            <a href="https://plugin.achek.com.ng" rel="noopener">Plugins</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
